@@ -1,6 +1,6 @@
 {
   "_comentario": "Proyectos que se muestran en https://fnguerrero.github.io. Los privados NO estan aca: viven en privados.json, que no se publica. Para agregar o cambiar algo se edita este archivo y se pushea.",
-  "actualizado": "2026-11-02",
+  "actualizado": "2026-12-14",
   "grupos": [
     {
       "titulo": "Aplicaciones",
@@ -245,6 +245,77 @@
           ],
           "tocado": "2026-10-21",
           "img": "img/modo-broma.jpg?v=145c45eb"
+        },
+        {
+          "nombre": "Loteolibre",
+          "sigla": "Ll",
+          "color": "#55702F",
+          "tag": "Lotes en cuotas, del plano a la cobranza",
+          "que": "Para quien vende terrenos en cuotas: arma la página del loteo con su plano, quien compra ve qué le alcanza según lo que puede pagar por mes y consulta por WhatsApp, y después se lleva la cobranza: cuotas, mora, recibos y el estado de cuenta de cada uno.",
+          "chips": [
+            "Cloudflare Workers",
+            "Cobranza de cuotas",
+            "Sin cuentas"
+          ],
+          "tocado": "2026-12-14",
+          "img": "img/loteolibre.jpg?v=46e26790"
+        },
+        {
+          "nombre": "QR Chat",
+          "sigla": "QR",
+          "color": "#12408F",
+          "tag": "Que te avisen sin saber quién sos",
+          "que": "Imprimís un código QR, lo pegás en el auto, la chapita de la mascota o el timbre, y quien lo escanea te escribe desde el navegador, sin instalar nada y sin que ninguno vea los datos del otro. En prueba: para crear una cuenta todavía hace falta invitación.",
+          "chips": [
+            "Código QR",
+            "PWA",
+            "Cloudflare Workers"
+          ],
+          "tocado": "2026-12-14",
+          "img": "img/qr-chat.jpg?v=f3b7dc27"
+        },
+        {
+          "nombre": "Bolillero",
+          "sigla": "Bo",
+          "color": "#F2B632",
+          "tag": "¿Tu boleta tiene premio?",
+          "que": "Le sacás una foto a la boleta de lotería, lee los números y los compara con el extracto del sorteo. Controla Quini 6, Brinco, Loto, Quiniela, Telekino y más, guarda las boletas para revisarlas cuando sale el sorteo y dice hasta cuándo se cobra.",
+          "chips": [
+            "Lectura por foto",
+            "PWA",
+            "Cloudflare Pages"
+          ],
+          "url": "https://bolillero-6un.pages.dev/",
+          "tocado": "2026-12-14",
+          "img": "img/bolillero.jpg?v=7713224c"
+        },
+        {
+          "nombre": "Butaca",
+          "sigla": "Bu",
+          "color": "#E8B866",
+          "tag": "El cine en casa, gratis",
+          "que": "Junta películas completas y gratuitas para verlas adentro de la app, con la ficha de cada una, una lista propia y el punto donde quedaste. Suma series, cortos, televisión y radio en vivo, podcasts y los videos de tus carpetas. Se puede usar desde el celular o la tele por el WiFi de casa.",
+          "chips": [
+            ".NET",
+            "React",
+            "Corre en la PC"
+          ],
+          "tocado": "2026-12-14",
+          "img": "img/butaca.jpg?v=28b4bc8e"
+        },
+        {
+          "nombre": "Estante",
+          "sigla": "Es",
+          "color": "#0D7556",
+          "tag": "Libros y manuales para leer gratis",
+          "que": "La colección de Project Gutenberg, búsquedas en Open Library e Internet Archive y tus propios PDF y EPUB, para leer adentro de la app recordando por dónde vas. Se recorre en repisas o caminando una biblioteca en 3D.",
+          "chips": [
+            ".NET",
+            "React",
+            "Three.js"
+          ],
+          "tocado": "2026-12-14",
+          "img": "img/estante.jpg?v=54ca1c1c"
         }
       ]
     },
