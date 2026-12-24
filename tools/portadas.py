@@ -266,6 +266,15 @@ def sobre_fondo(origen, proyecto, destino):
     return os.path.getsize(destino)
 
 
+def portada_actual(proyecto):
+    """El archivo de la portada que el proyecto ya tiene anotada, si existe."""
+    ruta = proyecto.get("img", "").split("?")[0]
+    if not ruta:
+        return None
+    completa = os.path.join(BASE, ruta.replace("/", os.sep))
+    return completa if os.path.isfile(completa) else None
+
+
 def con_version(ruta_relativa):
     """Le agrega ?v=<fecha del archivo> para que el navegador no sirva la vieja."""
     completa = os.path.join(BASE, ruta_relativa.replace("/", os.sep))
@@ -304,10 +313,12 @@ def una_lista(ruta_json):
                 print("%-28s %-12s %6.1f KB" % (p["nombre"], "dibujada", peso))
                 p["img"] = con_version("img/" + slug(p["nombre"]) + ".jpg")
                 p.pop("imgs", None)
+                p["ilustracion"] = True
                 continue
 
             # Las portadas dibujadas por un script propio no se tocan.
             if p["nombre"] in A_MANO:
+                p["ilustracion"] = True
                 ruta = os.path.join(IMG, slug(p["nombre"]) + ".jpg")
                 peso = os.path.getsize(ruta) / 1024 if os.path.exists(ruta) else 0
                 print("%-28s %-12s %6.1f KB" % (p["nombre"], "ilustrada", peso))
@@ -351,6 +362,7 @@ def una_lista(ruta_json):
                     p["imgs"] = salidas
                 elif "imgs" in p:
                     del p["imgs"]
+                p.pop("ilustracion", None)
                 print("%-28s %-12s %6.1f KB" % (p["nombre"], "tuya", peso / 1024))
                 continue
 
@@ -377,7 +389,15 @@ def una_lista(ruta_json):
                     p["imgs"] = salidas
                 elif "imgs" in p:
                     del p["imgs"]
+                p.pop("ilustracion", None)
                 origen = "%d captura%s" % (len(salidas), "s" if len(salidas) > 1 else "")
+            elif portada_actual(p):
+                # Ya tiene portada y no hay capturas nuevas: se respeta la que dice el
+                # JSON aunque no se llame como el proyecto. Las de los sitios de ejemplo
+                # son sitio-<rubro>.jpg, y cambiarlas por <nombre>.jpg convirtio trece
+                # capturas reales en dibujos.
+                peso = os.path.getsize(portada_actual(p))
+                origen = "sin cambios"
             elif os.path.exists(destino):
                 p["img"] = con_version("img/" + nombre_archivo)
                 # Ya tiene portada y no hay capturas nuevas: no se toca. Sin esto,
@@ -389,6 +409,7 @@ def una_lista(ruta_json):
                 p["img"] = con_version("img/" + nombre_archivo)
                 if "imgs" in p:
                     del p["imgs"]
+                p["ilustracion"] = True
                 origen = "dibujada"
 
             print("%-28s %-12s %6.1f KB" % (p["nombre"], origen, peso / 1024))

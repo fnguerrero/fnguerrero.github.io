@@ -104,6 +104,7 @@
             "React + Vite"
           ],
           "img": "img/devatlas.jpg?v=48f327f9",
+          "ilustracion": true,
           "tocado": "2026-08-26"
         },
         {
@@ -141,6 +142,7 @@
             "img/figumatch.jpg?v=4d70075e",
             "img/figumatch-2.jpg?v=37d0ac82"
           ],
+          "ilustracion": true,
           "tocado": "2026-08-26"
         },
         {
@@ -175,7 +177,8 @@
             "Cloudflare Workers"
           ],
           "tocado": "2026-10-21",
-          "img": "img/vendeloya.jpg?v=3ee06de8"
+          "img": "img/vendeloya.jpg?v=3ee06de8",
+          "ilustracion": true
         },
         {
           "nombre": "Machete",
@@ -189,7 +192,8 @@
             "Baúl cifrado"
           ],
           "tocado": "2026-10-10",
-          "img": "img/machete.jpg?v=955e702b"
+          "img": "img/machete.jpg?v=955e702b",
+          "ilustracion": true
         },
         {
           "nombre": "Heraldo",
@@ -203,7 +207,8 @@
             "Tareas programadas"
           ],
           "tocado": "2026-10-05",
-          "img": "img/heraldo.jpg?v=95b9ca7b"
+          "img": "img/heraldo.jpg?v=95b9ca7b",
+          "ilustracion": true
         },
         {
           "nombre": "Cartelera",
@@ -217,7 +222,8 @@
             "Una página"
           ],
           "tocado": "2026-10-14",
-          "img": "img/cartelera.jpg?v=6ac6d25a"
+          "img": "img/cartelera.jpg?v=6ac6d25a",
+          "ilustracion": true
         },
         {
           "nombre": "Remarca",
@@ -231,7 +237,8 @@
             "Excel y PDF"
           ],
           "tocado": "2026-10-21",
-          "img": "img/remarca.jpg?v=3d0c5b85"
+          "img": "img/remarca.jpg?v=3d0c5b85",
+          "ilustracion": true
         },
         {
           "nombre": "Modo Broma",
@@ -244,7 +251,8 @@
             "Sin permisos de más"
           ],
           "tocado": "2026-10-21",
-          "img": "img/modo-broma.jpg?v=145c45eb"
+          "img": "img/modo-broma.jpg?v=145c45eb",
+          "ilustracion": true
         },
         {
           "nombre": "Loteolibre",
@@ -301,7 +309,8 @@
             "Corre en la PC"
           ],
           "tocado": "2026-12-14",
-          "img": "img/butaca.jpg?v=28b4bc8e"
+          "img": "img/butaca.jpg?v=28b4bc8e",
+          "ilustracion": true
         },
         {
           "nombre": "Estante",
@@ -315,7 +324,8 @@
             "Three.js"
           ],
           "tocado": "2026-12-14",
-          "img": "img/estante.jpg?v=54ca1c1c"
+          "img": "img/estante.jpg?v=54ca1c1c",
+          "ilustracion": true
         }
       ]
     },
@@ -334,6 +344,7 @@
           ],
           "url": "https://fnguerrero.github.io/sitios/",
           "img": "img/todos-los-sitios.jpg?v=73cce2d8",
+          "ilustracion": true,
           "tocado": "2026-09-06"
         },
         {
@@ -348,8 +359,11 @@
             "Carta"
           ],
           "url": "https://fnguerrero.github.io/sitios/cafe/",
-          "img": "img/origen.jpg?v=646fb04b",
-          "tocado": "2026-09-06"
+          "img": "img/min/sitio-cafe.jpg?v=31959434",
+          "tocado": "2026-09-06",
+          "imgs": [
+            "img/sitio-cafe.jpg?v=6d964478"
+          ]
         },
         {
           "nombre": "Vidal & Asociados",
@@ -363,8 +377,11 @@
             "Formulario"
           ],
           "url": "https://fnguerrero.github.io/sitios/estudio/",
-          "img": "img/vidal-asociados.jpg?v=ae1d2769",
-          "tocado": "2026-09-06"
+          "img": "img/min/sitio-estudio.jpg?v=bd675470",
+          "tocado": "2026-09-06",
+          "imgs": [
+            "img/sitio-estudio.jpg?v=1412bed2"
+          ]
         },
         {
           "nombre": "VÉRTICE",
@@ -378,8 +395,11 @@
             "Reserva de clase"
           ],
           "url": "https://fnguerrero.github.io/sitios/gimnasio/",
-          "img": "img/vertice.jpg?v=0e9ddae7",
-          "tocado": "2026-09-06"
+          "img": "img/min/sitio-gimnasio.jpg?v=3310b676",
+          "tocado": "2026-09-06",
+          "imgs": [
+            "img/sitio-gimnasio.jpg?v=48273e68"
+          ]
         },
         {
           "nombre": "Norte Propiedades",
@@ -393,8 +413,11 @@
             "Ficha en ventana"
           ],
           "url": "https://fnguerrero.github.io/sitios/inmobiliaria/",
-          "img": "img/norte-propiedades.jpg?v=c3d71fca",
-          "tocado": "2026-09-06"
+          "img": "img/min/sitio-inmobiliaria.jpg?v=f04285ae",
+          "tocado": "2026-09-06",
+          "imgs": [
+            "img/sitio-inmobiliaria.jpg?v=f23ea768"
+          ]
         },
         {
           "nombre": "NODO One",
@@ -408,8 +431,11 @@
             "Ficha técnica"
           ],
           "url": "https://fnguerrero.github.io/sitios/producto/",
-          "img": "img/nodo-one.jpg?v=9ab1117b",
-          "tocado": "2026-09-06"
+          "img": "img/min/sitio-producto.jpg?v=3dd44267",
+          "tocado": "2026-09-06",
+          "imgs": [
+            "img/sitio-producto.jpg?v=0c246f15"
+          ]
         },
         {
           "nombre": "Nordelta Odontología",
@@ -423,8 +449,11 @@
             "Obras sociales"
           ],
           "url": "https://fnguerrero.github.io/sitios/odontologia/",
-          "img": "img/nordelta-odontologia.jpg?v=a161545c",
-          "tocado": "2026-09-06"
+          "img": "img/min/sitio-odontologia.jpg?v=537cb0e2",
+          "tocado": "2026-09-06",
+          "imgs": [
+            "img/sitio-odontologia.jpg?v=359d8715"
+          ]
         },
         {
           "nombre": "Cabañas del Manso",
@@ -438,8 +467,11 @@
             "Rústico"
           ],
           "url": "https://fnguerrero.github.io/sitios/cabanias/",
-          "img": "img/cabanas-del-manso.jpg?v=a164c481",
-          "tocado": "2026-09-06"
+          "img": "img/min/sitio-cabanias.jpg?v=9a4cba26",
+          "tocado": "2026-09-06",
+          "imgs": [
+            "img/sitio-cabanias.jpg?v=94ec010b"
+          ]
         },
         {
           "nombre": "Bodega Alto Verde",
@@ -453,8 +485,11 @@
             "Etiquetas en CSS"
           ],
           "url": "https://fnguerrero.github.io/sitios/bodega/",
-          "img": "img/bodega-alto-verde.jpg?v=f83d9529",
-          "tocado": "2026-09-06"
+          "img": "img/min/sitio-bodega.jpg?v=568bd2a0",
+          "tocado": "2026-09-06",
+          "imgs": [
+            "img/sitio-bodega.jpg?v=e8a4f94b"
+          ]
         },
         {
           "nombre": "Mota Arquitectura",
@@ -468,8 +503,11 @@
             "Editorial"
           ],
           "url": "https://fnguerrero.github.io/sitios/arquitectura/",
-          "img": "img/mota-arquitectura.jpg?v=1eac4e36",
-          "tocado": "2026-09-06"
+          "img": "img/min/sitio-arquitectura.jpg?v=e2a1095c",
+          "tocado": "2026-09-06",
+          "imgs": [
+            "img/sitio-arquitectura.jpg?v=37c0375b"
+          ]
         },
         {
           "nombre": "Juli & Tomás",
@@ -483,8 +521,11 @@
             "Formulario que cambia"
           ],
           "url": "https://fnguerrero.github.io/sitios/casamiento/",
-          "img": "img/juli-tomas.jpg?v=0acae884",
-          "tocado": "2026-09-06"
+          "img": "img/min/sitio-casamiento.jpg?v=396c6f39",
+          "tocado": "2026-09-06",
+          "imgs": [
+            "img/sitio-casamiento.jpg?v=834be1c9"
+          ]
         },
         {
           "nombre": "El Fogón",
@@ -498,8 +539,11 @@
             "Abierto ahora"
           ],
           "url": "https://fnguerrero.github.io/sitios/rotiseria/",
-          "img": "img/el-fogon.jpg?v=d48d2d06",
-          "tocado": "2026-09-06"
+          "img": "img/min/sitio-rotiseria.jpg?v=244d287f",
+          "tocado": "2026-09-06",
+          "imgs": [
+            "img/sitio-rotiseria.jpg?v=9ba83b08"
+          ]
         },
         {
           "nombre": "Gráfica Sur",
@@ -513,8 +557,11 @@
             "Sin fotos"
           ],
           "url": "https://fnguerrero.github.io/sitios/grafica/",
-          "img": "img/grafica-sur.jpg?v=95d30028",
-          "tocado": "2026-09-06"
+          "img": "img/min/sitio-grafica.jpg?v=0dcde199",
+          "tocado": "2026-09-06",
+          "imgs": [
+            "img/sitio-grafica.jpg?v=f2e25e8f"
+          ]
         },
         {
           "nombre": "Taller Illia",
@@ -662,8 +709,11 @@
           ],
           "url": "https://fnguerrero.github.io/juegos-familia/",
           "repo": "https://github.com/fnguerrero/juegos-familia",
-          "img": "img/los-juegos-de-la-familia.jpg?v=2b1a086c",
-          "tocado": "2026-09-06"
+          "img": "img/min/juegos-familia.jpg?v=812357d1",
+          "tocado": "2026-09-06",
+          "imgs": [
+            "img/juegos-familia.jpg?v=6da04597"
+          ]
         },
         {
           "nombre": "Los juegos de Valen",
@@ -915,7 +965,8 @@
             "scrcpy",
             "PowerShell"
           ],
-          "img": "img/celconnect.jpg?v=781bd8cc"
+          "img": "img/celconnect.jpg?v=781bd8cc",
+          "ilustracion": true
         }
       ]
     }
