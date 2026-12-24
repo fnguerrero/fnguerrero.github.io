@@ -1,6 +1,10 @@
 {
-  "_comentario": "Proyectos que se muestran en https://fnguerrero.github.io. Los privados NO estan aca: viven en privados.json, que no se publica. Para agregar o cambiar algo se edita este archivo y se pushea.",
+  "_comentario": "Proyectos que se muestran en https://fnguerrero.github.io. Los privados NO estan aca: viven en privados.json, que no se publica. Para agregar o cambiar algo se edita este archivo y se pushea. \"contacto\" (autor, y url mailto: o https:) se muestra en el taller solo si esta cargado.",
   "actualizado": "2026-12-14",
+  "contacto": {
+    "autor": "",
+    "url": ""
+  },
   "grupos": [
     {
       "titulo": "Aplicaciones",

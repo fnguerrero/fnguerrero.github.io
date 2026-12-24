@@ -59,7 +59,7 @@
 /* Datos estructurados (schema.org) para los buscadores: la lista de proyectos que se
    pueden abrir, cada uno con su tipo. Salen del mismo proyectos.json, así no se
    desactualizan cuando entra uno nuevo. */
-function datosEstructurados(grupos) {
+function datosEstructurados(grupos, autor) {
   var TIPO = {"Juegos": "VideoGame", "Sitios web": "WebSite"};
   var items = [];
   grupos.forEach(function (g) {
@@ -74,15 +74,35 @@ function datosEstructurados(grupos) {
   });
   var s = document.createElement("script");
   s.type = "application/ld+json";
-  s.textContent = JSON.stringify({
+  var pagina = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     name: "Mi taller",
     url: "https://fnguerrero.github.io/taller/",
     inLanguage: "es-AR",
     mainEntity: {"@type": "ItemList", numberOfItems: items.length, itemListElement: items}
-  });
+  };
+  if (autor) pagina.author = {"@type": "Person", name: autor};
+  s.textContent = JSON.stringify(pagina);
   document.head.appendChild(s);
+}
+
+/* Quién lo hizo y cómo escribirle. Sale de "contacto" en proyectos.json; con los campos
+   vacíos no se muestra nada. */
+function firma(autor, url) {
+  if (!autor && !url) return;
+  var p = document.createElement("p");
+  p.className = "sub";
+  if (autor) p.appendChild(document.createTextNode("Hecho por " + autor + ". "));
+  if (url) {
+    p.appendChild(document.createTextNode("¿Querés algo así para lo tuyo? "));
+    var a = document.createElement("a");
+    a.href = url;
+    a.textContent = "Escribime";
+    if (/^https:/i.test(url)) { a.target = "_blank"; a.rel = "noopener"; }
+    p.appendChild(a);
+  }
+  document.querySelector(".hero").appendChild(p);
 }
 
 fetch("/proyectos.json", {cache: "no-cache"})
@@ -92,7 +112,10 @@ fetch("/proyectos.json", {cache: "no-cache"})
   })
   .then(function (datos) {
     Taller.filas(document.getElementById("filas"), datos.grupos, {base: "/", publico: true});
-    datosEstructurados(datos.grupos);
+    var c = datos.contacto || {};
+    var autor = (c.autor || "").trim();
+    firma(autor, /^(https:\/\/|mailto:)/i.test(c.url || "") ? c.url : "");
+    datosEstructurados(datos.grupos, autor);
   })
   .catch(function () {
     var p = document.createElement("p");
