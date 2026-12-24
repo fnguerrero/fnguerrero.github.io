@@ -6,21 +6,30 @@ cada sitio de ejemplo) y los proyectos de proyectos.json que estén publicados e
 mismo dominio. Así, cuando se suma un proyecto al JSON, entra al sitemap solo con volver
 a correr esto.
 """
-import io, json, os, datetime
+import io, json, os, re, datetime
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DOMINIO = 'https://fnguerrero.github.io'
 HOY = datetime.date.today().isoformat()
 
 
+def se_indexa(ruta):
+    html = io.open(ruta, encoding='utf-8').read()
+    return not re.search(r'<meta name="robots"[^>]*noindex', html)
+
+
 def urls():
     # el taller primero: es la puerta de entrada
     fijas = [(DOMINIO + '/taller/', '1.0'), (DOMINIO + '/sitios/', '0.9')]
 
+    # Los sitios de ejemplo son negocios ficticios y llevan noindex: quien los encuentre
+    # en un buscador puede creer que son de verdad. Lo que no se indexa tampoco se lista;
+    # la puerta de entrada desde afuera es /sitios/.
     base = os.path.join(RAIZ, 'sitios')
     ejemplos = [(DOMINIO + '/sitios/%s/' % d, '0.7')
                 for d in sorted(os.listdir(base))
-                if os.path.isfile(os.path.join(base, d, 'index.html'))]
+                if os.path.isfile(os.path.join(base, d, 'index.html'))
+                and se_indexa(os.path.join(base, d, 'index.html'))]
 
     d = json.load(io.open(os.path.join(RAIZ, 'proyectos.json'), encoding='utf-8'))
     proyectos = []
