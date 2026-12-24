@@ -131,6 +131,14 @@ h1{font-family:var(--fm);font-weight:500;font-size:clamp(1.2rem,3vw,1.75rem);
   background:var(--off);flex:none;transition:background .3s;align-self:center}
 .carta .pie .luz.viva{background:var(--on);
   box-shadow:0 0 0 3px color-mix(in srgb,var(--on) 22%,transparent)}
+/* En la página pública, donde iría el punto verde: esta no tiene nada para abrir. */
+.carta .pie .sin-demo{grid-column:2;grid-row:1;align-self:center;justify-self:end;
+  font-size:10px;color:var(--comentario);white-space:nowrap}
+
+/* Portada dibujada, no capturada. Va sobre la imagen, en la tarjeta y en la ficha. */
+.ilus{position:absolute;top:6px;right:6px;z-index:1;font-size:10px;line-height:1.5;
+  padding:0 6px;border-radius:4px;background:rgba(6,10,14,.74);color:#DCE6EE;
+  pointer-events:none}
 
 /* ---------- ficha (la ventana de detalle) ---------- */
 dialog{border:0;padding:0;background:none;max-width:520px;width:calc(100% - 32px);
@@ -238,6 +246,9 @@ dialog::backdrop{background:rgba(6,10,14,.7);backdrop-filter:blur(3px)}
   .carta .pie b{white-space:normal;font-size:.95rem}
   .carta .pie i{white-space:normal;font-size:11.5px;line-height:1.35}
   .carta .pie .tocado{grid-row:1;align-self:start}
+  /* en la fila la fecha sube: el punto verde y «sin demo» bajan para no pisarla */
+  .carta .pie .luz,.carta .pie .sin-demo{grid-row:2;justify-self:end}
+  .carta .ilus{top:2px;right:2px;font-size:8.5px;padding:0 3px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 

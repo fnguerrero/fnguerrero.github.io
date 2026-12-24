@@ -9,14 +9,20 @@
      Taller.filas(contenedor, grupos, opciones)
      Taller.ficha(proyecto, verbo)
    Opciones:
-     base   prefijo para las imágenes (la home las pide a GitHub)
-     extras cartas propias de la máquina (con puerto y lucecita)
+     base    prefijo para las imágenes (la home las pide a GitHub)
+     extras  cartas propias de la máquina (con puerto y lucecita)
+     publico la página pública: en cada grupo va primero lo que se puede abrir y el
+             resto queda marcado «sin demo»
+
+   En proyectos.json, "ilustracion": true avisa que la portada está dibujada y no es
+   una captura: se rotula, para que no pase por la pantalla real.
    ═══════════════════════════════════════════════════════════════════════ */
 
 var Taller = (function () {
   "use strict";
 
   var base = "";
+  var publico = false;
 
   function el(tag, clase, texto) {
     var e = document.createElement(tag);
@@ -117,6 +123,7 @@ var Taller = (function () {
       '<div class="ficha">' +
         '<div class="galeria">' +
           '<img class="grande" alt="">' +
+          '<span class="ilus" hidden>ilustración</span>' +
           '<button class="paso izq" type="button" title="Anterior" aria-label="Captura anterior">‹</button>' +
           '<button class="paso der" type="button" title="Siguiente" aria-label="Captura siguiente">›</button>' +
           '<div class="puntos"></div>' +
@@ -259,19 +266,21 @@ var Taller = (function () {
       });
     }
     mostrar(0);
-    grande.alt = "Captura de " + p.nombre;
+    grande.alt = (p.ilustracion ? "Ilustración de " : "Captura de ") + p.nombre;
+    dlg.querySelector(".galeria .ilus").hidden = !p.ilustracion;
 
     dlg.querySelector("h2").textContent = p.nombre;
     dlg.querySelector(".tag").textContent = p.tag || "";
     dlg.querySelector(".texto p").textContent = p.que || "";
 
+    var url = linkSeguro(p.url);
     var chips = dlg.querySelector(".chips");
     chips.textContent = "";
     (p.chips || []).forEach(function (c) { chips.appendChild(el("span", "chip", c)); });
+    if (publico && !url) chips.appendChild(el("span", "chip sin-demo", "sin demo pública"));
 
     var acc = dlg.querySelector(".acciones");
     acc.textContent = "";
-    var url = linkSeguro(p.url);
     if (url) acc.appendChild(enlace("btn", url, verbo || "Abrir"));
     var repo = linkSeguro(p.repo);
     if (repo) acc.appendChild(enlace("btn suave", repo, "Código"));
@@ -316,13 +325,14 @@ var Taller = (function () {
       // "img" es la portada de la tarjeta e "imgs" la galeria de la ficha. Cuando estan
       // las dos, la tarjeta puede ir con una version mas liviana que la de la ficha.
       img.src = p.img && p.imgs ? imagenes({img: p.img})[0] : fotos[0];
-      img.alt = "Portada de " + p.nombre;
+      img.alt = (p.ilustracion ? "Ilustración de " : "Portada de ") + p.nombre;
       img.loading = "lazy";
       // Las portadas son todas 16:9. Declararlo evita que el navegador tenga que esperar
       // a la imagen para saber cuánto alto reservar, y que la grilla salte al cargar.
       img.width = 1600;
       img.height = 900;
       marco.appendChild(img);
+      if (p.ilustracion) marco.appendChild(el("span", "ilus", "ilustración"));
     } else {
       // Sin portada (las APIs, por ejemplo): la sigla sobre el color del proyecto.
       var sinfoto = el("div", "sinfoto", p.sigla || "");
@@ -357,6 +367,8 @@ var Taller = (function () {
         luz.title = "se puede abrir";
       }
       pie.appendChild(luz);
+    } else if (publico) {
+      pie.appendChild(el("span", "sin-demo", "sin demo"));
     }
 
     var cuando = haceCuanto(p.tocado);
@@ -543,9 +555,18 @@ var Taller = (function () {
     }};
   }
 
+  // Lo que se puede abrir va primero; dentro de cada mitad queda el orden de
+  // proyectos.json. Quien entra hace clic en las primeras tarjetas que ve.
+  function abriblesPrimero(items) {
+    var si = [], no = [];
+    items.forEach(function (p) { (linkSeguro(p.url) ? si : no).push(p); });
+    return si.concat(no);
+  }
+
   function filas(cont, grupos, opciones) {
     opciones = opciones || {};
     if (opciones.base) base = opciones.base;
+    publico = !!opciones.publico;
     cont.textContent = "";
     secciones = [];
     indice = {};
@@ -556,6 +577,7 @@ var Taller = (function () {
       var items = g.items;
       if (opciones.filtrar) items = items.filter(function (p) { return opciones.filtrar(p, g); });
       if (!items.length) return;
+      if (publico) items = abriblesPrimero(items);
       items.forEach(function (p) { indice[slug(p.nombre)] = {p: p, verbo: g.verbo}; });
       var sec = fila(g.titulo, items, g.verbo);
       cont.appendChild(sec);
