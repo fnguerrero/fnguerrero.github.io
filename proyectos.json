@@ -720,27 +720,6 @@
           ]
         },
         {
-          "nombre": "Los juegos de Valen",
-          "sigla": "JV",
-          "color": "#4A63D8",
-          "tag": "Ocho juegos para los más chiquitos",
-          "que": "Hecho para mi sobrino: ocho juegos táctiles sin una sola palabra que haya que leer y sin forma de perder. Explotar globos, animales que suenan y dicen su nombre, un piano de colores, pintar con el dedo, un memotest, atrapar frutas, la familia y los números. Se instala como app, anda sin internet y la música está sintetizada con osciladores.",
-          "chips": [
-            "Canvas",
-            "WebAudio",
-            "PWA"
-          ],
-          "url": "https://fnguerrero.github.io/juegos-valentin/",
-          "repo": "https://github.com/fnguerrero/juegos-valentin",
-          "img": "img/los-juegos-de-valen.jpg?v=47c0eec7",
-          "imgs": [
-            "img/los-juegos-de-valen.jpg?v=47c0eec7",
-            "img/los-juegos-de-valen-2.jpg?v=d18b2619",
-            "img/los-juegos-de-valen-3.jpg?v=5453dc7a"
-          ],
-          "tocado": "2026-08-30"
-        },
-        {
           "nombre": "SIMA-7",
           "sigla": "S7",
           "color": "#414A4F",
