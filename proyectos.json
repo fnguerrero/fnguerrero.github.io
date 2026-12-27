@@ -782,27 +782,6 @@
           "tocado": "2026-08-31"
         },
         {
-          "nombre": "Kermés",
-          "sigla": "Ke",
-          "color": "#A0522D",
-          "tag": "Una feria vacía de noche",
-          "que": "Bel vuelve caminando por el baldío de siempre y esta noche hay una feria: abierta, encendida y sin nadie. En la boletería vacía hay tres cartas boca abajo.",
-          "chips": [
-            "Canvas",
-            "HTML + JS puro",
-            "Sin dependencias"
-          ],
-          "url": "https://fnguerrero.github.io/kermes/",
-          "repo": "https://github.com/fnguerrero/kermes",
-          "img": "img/kermes.jpg?v=921a9cbe",
-          "imgs": [
-            "img/kermes.jpg?v=921a9cbe",
-            "img/kermes-2.jpg?v=8c1ded29",
-            "img/kermes-3.jpg?v=fb6a2499"
-          ],
-          "tocado": "2026-08-31"
-        },
-        {
           "nombre": "Dragon Ball — El Ki de Paozu",
           "sigla": "DB",
           "color": "#E8891C",
